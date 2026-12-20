@@ -1,0 +1,14 @@
+docker volume create nifi_conf
+
+docker run -d   --name nifi   -p 8443:8443  ^
+  -e SINGLE_USER_CREDENTIALS_USERNAME=admin   -e SINGLE_USER_CREDENTIALS_PASSWORD=admin123456789 ^
+  -v nifi-conf:/opt/nifi/nifi-current/conf 
+  apache/nifi:2.13.0
+
+https://localhost:8443/nifi/#/login
+
+docker exec -it nifi bash
+
+docker logs nifi 2>&1 | findstr "Username"
+  
+  
